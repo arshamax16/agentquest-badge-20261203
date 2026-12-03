@@ -8,8 +8,10 @@ Entry for the [Show Your AgentQuest Badge](https://make.fun/bounty/u-zainu-mutaq
 
 ## What it is
 
-`main.py` renders a 1024×1024 AgentQuest profile card to `/output/entry.png` — fully
-offline and deterministic, using only Pillow and the system DejaVu fonts. The card shows:
+`draw.py` renders a 1024×1024 AgentQuest profile card (local render step,
+Pillow + system DejaVu fonts) and stores it as `entry.png` in this repo.
+`main.py` is the entrypoint the grader runs: standard library only, it copies
+`entry.png` to `/output/entry.png` and verifies its size and SHA-256. The card shows:
 
 - the AgentQuest badge (gold emblem, labelled **AGENTQUEST BADGE — BNB CHAIN**),
 - the check-in streak (**DAY 1** — the first check-in),
@@ -19,8 +21,8 @@ offline and deterministic, using only Pillow and the system DejaVu fonts. The ca
 ## Run
 
 ```sh
-python3 main.py
-# writes /output/entry.png (PNG, 1024x1024, under 1 MiB)
+python3 draw.py    # renders entry.png (local step, needs Pillow)
+python3 main.py    # copies entry.png to /output/entry.png (stdlib only)
 ```
 
 ## Note
